@@ -1,0 +1,29 @@
+// script.js
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // 1. Obtenemos los elementos del DOM
+    const menuToggleButton = document.getElementById('menu-toggle-btn');
+    const navBar = document.getElementById('main-nav');
+    
+    // 2. Escuchamos el evento de clic en el botón
+    menuToggleButton.addEventListener('click', () => {
+        // Alternar la clase 'menu-open' en la barra de navegación
+        navBar.classList.toggle('menu-open');
+        
+        // Alternar la clase 'is-active' en el botón para la animación 'X'
+        menuToggleButton.classList.toggle('is-active');
+    });
+    
+    // 3. Opcional: Cerrar el menú automáticamente al hacer clic en un enlace
+    const navLinks = navBar.querySelectorAll('a');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            // Si el menú está abierto, lo cerramos
+            if (navBar.classList.contains('menu-open')) {
+                navBar.classList.remove('menu-open');
+                menuToggleButton.classList.remove('is-active');
+            }
+        });
+    });
+});
